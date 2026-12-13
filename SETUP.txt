@@ -1,0 +1,34 @@
+WOMENGUARD AI - AUTOMATIC SMS + VIDEO LINK INTEGRATION
+
+1. Back up your existing app.py, incident_recorder.py, twilio_sms.py, and video_upload.py.
+2. Replace those four files with the files in this package.
+3. Ensure .streamlit/secrets.toml contains these keys:
+
+TWILIO_ACCOUNT_SID = "..."
+TWILIO_AUTH_TOKEN = "..."
+TWILIO_FROM_NUMBER = "+..."
+ALERT_TO_NUMBER = "+91..."
+DRY_RUN = true
+SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co"
+SUPABASE_KEY = "YOUR_SERVER_SECRET_KEY"
+SUPABASE_BUCKET = "incident-evidence"
+
+4. Keep the Supabase bucket PRIVATE. Never commit secrets.toml or share the Supabase secret key.
+5. Add this to .gitignore:
+.streamlit/secrets.toml
+6. Install dependencies in the project's active virtual environment:
+   pip install twilio supabase
+7. Start the app:
+   streamlit run app.py
+8. First test with DRY_RUN = true. Trigger a test incident and confirm the console prints the SMS body and video URL. No SMS will be sent in dry-run mode.
+9. After confirming the upload/link and authorized recipient, set DRY_RUN = false and test with your own opted-in phone.
+
+The video link expires after one hour. Anyone who has the signed link can view it until expiry; do not forward it publicly.
+
+Important:
+- Camera location is currently set to "Block A - Ground Floor" in app.py. Change it to the actual camera location.
+- Voice SOS is not attributed to a particular tracked person.
+- Forceful activity is a heuristic alert, not confirmation of assault.
+- On a monitoring stop, the recorder finalizes an active clip and queues its notification.
+- If Supabase upload fails, the app sends an SMS without a video link and states that upload failed.
+- Ensure the recipient has opted in. For production SMS in India, check applicable DLT registration, approved template, URL whitelisting, and Twilio route requirements.

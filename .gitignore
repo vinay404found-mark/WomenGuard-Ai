@@ -1,0 +1,53 @@
+
+# Secrets and credentials
+.streamlit/secrets.toml
+.env
+.env.*
+
+# Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Testing videos and recordings
+evidence/
+test_videos/
+testing/
+videos/
+recordings/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Generated files
+*.log
+*.json
+*.csv
+output/
+results/
+runs/
+temp/
+tmp/
+
+# Downloaded AI models
+*.pt
+*.pth
+*.onnx
+*.engine
+models/
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+# Test files and archives
+test_*.py
+*.zip
+
+incident_recorder (1),,,.py
